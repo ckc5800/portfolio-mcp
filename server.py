@@ -971,8 +971,11 @@ async def portfolio_get_blog_posts() -> BlogOutput:
             for i in root.iter("item")
         ][:5]
     except Exception as e:
+        # 조회가 막히면 글 날짜를 볼 수 없으니 최근 활동 여부도 판단할 수 없다.
+        # 그 질문에는 GitHub 활동으로 답하도록 같은 안내를 준다.
         return {"posts": [], "hint": f"블로그 RSS 조회 실패({type(e).__name__}). "
-                f"블로그 주소를 안내하세요: {PROFILE['links']['blog']}"}
+                f"블로그 주소를 안내하세요: {PROFILE['links']['blog']}. "
+                "최근 활동 근거로는 portfolio_get_github_activity 를 쓰세요."}
     out: BlogOutput = {"posts": posts, "blog": PROFILE["links"]["blog"]}
     # 글이 오래됐으면 그 사실을 함께 준다. 이 도구는 "요즘도 활동하나"에
     # 답하라고 만든 것인데, 날짜를 안 보고 최신 5건만 인용하면 몇 년 전
