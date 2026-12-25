@@ -1255,7 +1255,8 @@ async def portfolio_check_skill(
     함께 준다 — 스택 등재 여부, 그 기술이 나오는 프로젝트, 문서 근거.
 
     found 가 false 면 "경험이 없다"는 뜻이다. 없는 경험을 있다고 만들지
-    말고 그대로 전하라. 스택에는 없지만 프로젝트·문서에는 나오는 경우도
+    말고 그대로 전하라. 문서에 단어만 나오는 경우(검토 후 채택 안 함 등)도
+    found 는 false 이고, 그 문서 조각은 documents 에 맥락으로만 붙는다. 스택에는 없지만 프로젝트·문서에는 나오는 경우도
     있다(in_stack=false, projects 비어 있지 않음) — 그때는 "스택으로
     내세우지는 않지만 해당 작업 기록은 있다"가 정확한 답이다.
     """
@@ -1290,14 +1291,20 @@ async def portfolio_check_skill(
     out: SkillEvidence = {
         "source": _provenance(),
         "skill": skill,
-        "found": bool(in_stack or projects or docs),
+        # 문서에 단어만 나오는 경우(예: "Rust 전환을 검토했으나 하지 않음")는
+        # 다룬 경험이 아니다. 스택이나 프로젝트 기록이 있어야 found 로 본다
+        "found": bool(in_stack or projects),
         "in_stack": in_stack,
         "projects": projects,
         "documents": docs,
     }
     if category:
         out["stack_category"] = category
-    if not out["found"]:
+    if not out["found"] and docs:
+        out["hint"] = ("기술 스택과 프로젝트 기록에는 없고 문서에 언급만 있습니다"
+                       "(검토·비교·외부 라이브러리 언급일 수 있음). 다룬 경험으로 "
+                       "지어내지 말고, 필요하면 documents 의 맥락을 그대로 전하세요.")
+    elif not out["found"]:
         cats = {c: v for c, v in PROFILE["skills"].items()}
         out["hint"] = ("이 기술을 다룬 기록이 없습니다. 없는 경험을 지어내지 "
                        f"말고 그대로 전하세요. 보유 기술: {cats}")
