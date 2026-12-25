@@ -172,6 +172,13 @@
       "summary": "OpenAI 호환 LLM 엔드포인트 부하 측정 CLI — TTFT/지연 percentile/처리량, 동시성 스윕. Ollama 직렬화 병목 실측 포착 후 NUM_PARALLEL 조정 재실험으로 검증(TTFT p50 12.4s→0.9s, 처리량 8.1→22.9 tok/s). github.com/ckc5800/llm-bench"
     },
     {
+      "name": "LLM 서빙 설정 교체 게이트 (llm-release-gate)",
+      "company": "개인 프로젝트",
+      "period": "2026.12",
+      "role": "개인 구축",
+      "summary": "공개 기록된 LLM 배포 사고(채팅 템플릿·종료 토큰·컨텍스트·출력 한도·샘플링·사고 모드·양자화)의 원인 설정을 Ollama로 재현하고, 서빙 설정이 바뀌면 기준·후보에 같은 문항을 보내(20문항, 통과 시 80문항) McNemar 검정으로 문항 단위 비교해 막는 배포 게이트. pre-commit 훅·모델 digest 잠금·GitHub Actions 워크플로(self-hosted GPU 러너용, 미실행). 판정 기준과 주장을 측정 전에 커밋한 홀드아웃 2회에서 막아야 할 변경 10/10 차단, 무해한 변경 1/21 오차단(기존 스모크+점검 5문항 방식은 3/10). 3B 모델·합성 한국어 문항 기준. github.com/ckc5800/llm-release-gate"
+    },
+    {
       "name": "심전도 부정맥 진단 AI",
       "company": "Heart Disease AI Datathon 2021 (대회)",
       "period": "2021",
