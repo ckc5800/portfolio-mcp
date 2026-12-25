@@ -228,6 +228,13 @@ def _load_kb():
     # 본문이 제목을 다시 말하지 않는 조각도 찾힌다. 실측으로 top1 정답이
     # 11/12에서 12/12가 됐고, 무의미 질의 거부는 6/6 그대로다.
     bm25 = BM25Okapi([_tokenize(c["section"] + "\n" + c["text"]) for c in chunks])
+    # rank_bm25 는 음수 IDF 만 바닥값(epsilon × 평균 IDF)으로 올리고 정확히 0 은 그대로 둔다.
+    # 단어가 청크의 딱 절반에 나오면 IDF 가 0 이 되어 그 단어로는 아무것도 안 찾힌다
+    # (2026-12-26 'TTS' 가 82청크 중 41개에 나와 검색 결과 0건이 됨). 0 이하를 같은 바닥값으로 맞춘다.
+    floor = bm25.epsilon * bm25.average_idf
+    for term, idf in bm25.idf.items():
+        if idf <= 0:
+            bm25.idf[term] = floor
     return docs, chunks, bm25
 
 
