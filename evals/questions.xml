@@ -58,7 +58,7 @@
   <qa_pair>
     <question>STT 배포에서 사용한 Whisper 모델의 정확한 이름은?</question>
     <answer>large-v3-turbo</answer>
-    <tools>portfolio_search(query=STT 엔진 Whisper 모델, source=resume.md)</tools>
+    <tools>portfolio_search(query=STT 엔진 Whisper 모델, source=career-details.md)</tools>
     <why>Whisper-large-v3-turbo (Faster Whisper 런타임)</why>
   </qa_pair>
 
@@ -70,9 +70,9 @@
   </qa_pair>
 
   <qa_pair>
-    <question>Qwen3-TTS 플랫폼이 지원하는 언어는 모두 몇 개인가?</question>
+    <question>Qwen3-TTS 플랫폼이 CPU 엔진(Supertonic)을 함께 운영하던 시절, 지원 언어는 중복을 빼고 몇 개였나? (2026-10-15 CPU 엔진 제거 후 현재는 vLLM 10개 언어)</question>
     <answer>32</answer>
-    <tools>portfolio_search(query=지원 언어 vLLM Supertonic, source=resume.md)</tools>
+    <tools>portfolio_search(query=지원 언어 vLLM Supertonic, source=career-details.md)</tools>
     <why>vLLM 10 · Supertonic 31, 중복을 빼면 32</why>
   </qa_pair>
 
@@ -134,7 +134,7 @@
   <qa_pair>
     <question>TTS 플랫폼의 메모리 누수 조사에서 확정한 원인은 몇 건인가?</question>
     <answer>6건</answer>
-    <tools>portfolio_search(query=메모리 누수 원인 규명, source=resume.md)</tools>
+    <tools>portfolio_search(query=메모리 누수 원인 규명, source=career-details.md)</tools>
     <why>abort 송신 상태·KV 블록·SHM 키·jemalloc 배선·취소 장부·torch 문자열</why>
   </qa_pair>
 

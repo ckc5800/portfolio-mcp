@@ -348,7 +348,7 @@ AI언어개발팀 (2025.09~)
         ```
         POST /api/v2/tts-engine/synthesize/sse
         
-        (/api/v1/tts-engine/synthesize/sse 도 동일 방식 — 둘 다 deprecated)
+        (/api/v1/tts-engine/synthesize/sse 도 동일 방식, 둘 다 deprecated)
         ```
         
         - 전체 합성이 끝날 때까지 첫 청크가 오지 않습니다
