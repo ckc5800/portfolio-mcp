@@ -1,5 +1,5 @@
 """MCP 서버 스모크 테스트. stdio로 서버를 띄우고
-도구·리소스·프롬프트·자동완성을 실제로 호출한다."""
+도구, 리소스, 프롬프트, 자동완성을 실제로 호출한다."""
 import asyncio
 import json
 import sys
@@ -125,7 +125,7 @@ async def main() -> int:
                  and d["entries"] == sorted(d["entries"], key=lambda e: e["start"])
                  and d.get("total_career_months", 0) > 60
                  and d["entries"][-1]["ongoing"] is True),
-                # 전체 타임라인에는 논문·특허·학력도 들어온다
+                # 전체 타임라인에는 논문, 특허, 학력도 들어온다
                 ("portfolio_get_timeline", {"kind": "all"},
                  lambda d: {e["kind"] for e in d["entries"]} >=
                  {"career", "project", "publication", "patent", "education"}),

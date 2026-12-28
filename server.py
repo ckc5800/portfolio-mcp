@@ -18,7 +18,7 @@ from typing import Annotated, Any, NotRequired, TypedDict
 from xml.etree import ElementTree
 
 # mcp 2.0이 FastMCP를 MCPServer로 개명하고 모듈을 옮겼다(fastmcp → mcpserver).
-# 데코레이터·리소스 API 형태는 같아서 import만 흡수하면 양쪽 메이저에서 돈다.
+# 데코레이터, 리소스 API 형태는 같아서 import만 흡수하면 양쪽 메이저에서 돈다.
 try:                                     # mcp >= 2.0
     from mcp.server.mcpserver import MCPServer as FastMCP
     from mcp.server.mcpserver.resources import FunctionResource, TextResource
@@ -34,7 +34,7 @@ DOCS_DIR = BASE_DIR / "data" / "docs"
 PROFILE_PATH = BASE_DIR / "data" / "profile.json"
 
 CHUNK_SIZE = 800
-MIN_CHUNK_CHARS = 30   # 구분선('---')·제목 줄만 남은 조각은 인덱싱하지 않는다
+MIN_CHUNK_CHARS = 30   # 구분선('---'), 제목 줄만 남은 조각은 인덱싱하지 않는다
 
 # 검색 결과로 인정할 최소 점수. '질의 토큰 1개당' 기준이다.
 #
@@ -48,7 +48,7 @@ MIN_CHUNK_CHARS = 30   # 구분선('---')·제목 줄만 남은 조각은 인덱
 # 무의미 질의 0.00~0.55 / 정상 질의 1.82~4.87. 양쪽에 여유를 두고 1.0.
 #
 # 2026-10 코퍼스가 TTS 기록으로 커지자 '존재하지않는키워드zzz'가 1.002로
-# 문턱을 넘었다('적재하던'·'않는'의 bigram). 이 문턱이 실제로 작동하는 건
+# 문턱을 넘었다('적재하던', '않는'의 bigram). 이 문턱이 실제로 작동하는 건
 # 코퍼스 단어가 하나도 없는 질의뿐인데(_has_corpus_term), 그 안에서 재면
 # 무의미 0.00~1.00 / 정상('쿠버네티스로 뭐 했어') 2.41. 사이로 옮겨 1.5.
 MIN_SCORE_PER_TOKEN = 1.5
@@ -63,13 +63,13 @@ mcp = FastMCP(
         "프로젝트를 고른 뒤, 기술 세부사항은 portfolio_search로 검색하라. "
         "검색 결과에는 조각이 나온 절 제목(section)과 문서 전문 주소(resource)가 "
         "함께 온다. 조각만으로 맥락이 부족하면 resource를 열어 이어 읽어라. "
-        "최근 활동은 portfolio_get_github_activity(GitHub)·"
+        "최근 활동은 portfolio_get_github_activity(GitHub), "
         "portfolio_get_blog_posts(블로그)로 실시간 조회하고, 재직 회사의 "
         "공식 홈페이지는 portfolio_get_company_info로 확인하라. "
         "기간을 비교하거나 개월 수를 더해야 하면 직접 계산하지 말고 "
-        "portfolio_get_timeline을 써라(시작·종료·개월 수가 계산돼 있다). "
-        "경력·수치·사실은 도구가 반환한 것만 인용하라. "
-        "이 서버가 갖고 있지 않은 것 — 연봉·처우, 평판·레퍼런스, 사내 코드와 "
+        "portfolio_get_timeline을 써라(시작, 종료, 개월 수가 계산돼 있다). "
+        "경력, 수치, 사실은 도구가 반환한 것만 인용하라. "
+        "이 서버가 갖고 있지 않은 것 — 연봉, 처우, 평판, 레퍼런스, 사내 코드와 "
         "비공개 문서, 고객사명, 개인 신상. 이런 질문에는 추정하지 말고 "
         "데이터에 없다고 답하라."
     ),
@@ -306,7 +306,7 @@ def _provenance() -> str:
     올라가므로 따로 버전을 관리할 필요가 없다.
     """
     t = time.localtime(_DATA_MTIME) if _DATA_MTIME else time.localtime()
-    return "data/profile.json·data/docs (갱신 %s)" % time.strftime("%Y-%m-%d", t)
+    return "data/profile.json, data/docs (갱신 %s)" % time.strftime("%Y-%m-%d", t)
 
 
 def _has_corpus_term(query: str) -> bool:
@@ -402,7 +402,7 @@ def _profile_json() -> str:
 mcp.add_resource(FunctionResource(
     uri="portfolio://profile",
     name="profile.json",
-    description="검증된 경력 사실 전체. 경력·프로젝트·논문·특허·학력·기술 스택",
+    description="검증된 경력 사실 전체. 경력, 프로젝트, 논문, 특허, 학력, 기술 스택",
     mime_type="application/json",
     fn=_profile_json,
 ))
@@ -438,7 +438,7 @@ def _with_neighbors(idx: int, window: int = 1) -> str:
 
 # ── Prompts ──────────────────────────────────────────────
 #
-# 도구·리소스에 이어 MCP의 세 번째 프리미티브. 클라이언트 UI가 사용자에게
+# 도구, 리소스에 이어 MCP의 세 번째 프리미티브. 클라이언트 UI가 사용자에게
 # 노출하는 진입점 템플릿으로, 어떤 도구를 어떤 순서로 쓸지 안내한다.
 # 서버가 자기 도구의 올바른 사용법을 함께 배포하는 셈이다.
 
@@ -453,10 +453,10 @@ def candidate_briefing(focus: str = "") -> str:
         "이윤선(AI 엔지니어) 후보의 포트폴리오를 조사해 채용 담당자용 "
         "브리핑을 작성해 주세요.\n" + focus_line +
         "\n진행 순서:\n"
-        "1. portfolio_get_profile: 경력·학력·기술 스택 전체 맥락\n"
+        "1. portfolio_get_profile: 경력, 학력, 기술 스택 전체 맥락\n"
         "2. portfolio_list_projects: 프로젝트 목록에서 대표 성과 선별\n"
         "3. portfolio_search: 선별한 성과의 기술적 세부(의사결정, 트러블슈팅) 확인\n"
-        "4. portfolio_get_publications: 논문·특허·수상\n"
+        "4. portfolio_get_publications: 논문, 특허, 수상\n"
         "\n작성 규칙: 도구가 반환한 검증된 사실과 수치만 인용하고, 수치에는 "
         "출처 프로젝트를 함께 적어 주세요. 추측은 추측이라고 표시해 주세요."
     )
@@ -476,11 +476,11 @@ def job_fit(requirements: str) -> str:
 
 진행 방법
 1. 요건을 개별 항목으로 나눕니다.
-2. 항목마다 portfolio_check_skill 을 호출해 스택 등재 여부·관련 프로젝트·
+2. 항목마다 portfolio_check_skill 을 호출해 스택 등재 여부, 관련 프로젝트, 
    문서 근거를 받습니다.
 3. 근거가 나온 프로젝트는 portfolio_get_project 로 기간과 역할까지 확인합니다.
    기간을 비교해야 하면 portfolio_get_timeline 을 쓰고 직접 계산하지 마세요.
-4. 표로 정리합니다 — 요건 | 판정 | 근거(프로젝트·수치·문서) | 기간.
+4. 표로 정리합니다 — 요건 | 판정 | 근거(프로젝트, 수치, 문서) | 기간.
 
 판정은 셋 중 하나만 씁니다.
   충족      프로젝트와 수치로 뒷받침되는 경우
@@ -518,7 +518,7 @@ def tech_deep_dive(topic: str) -> str:
 # 프롬프트 인자(topic, focus) 자동완성. 제안 목록을 profile.json과 문서
 # 제목에서 뽑으므로 하드코딩 없이 데이터와 항상 일치한다.
 #
-# 처음에는 프로젝트명·기술 스택만 썼는데, 그러면 tech_deep_dive의 docstring이
+# 처음에는 프로젝트명, 기술 스택만 썼는데, 그러면 tech_deep_dive의 docstring이
 # 예시로 드는 'TTFB 최적화'조차 제안되지 않았다. 정작 검색으로는 잘 찾히는
 # 주제인데도. 실제 주제어는 문서 제목에 있어서 거기서도 함께 뽑는다.
 
@@ -542,7 +542,7 @@ def _heading_terms() -> set[str]:
 
 
 def _corpus_terms(min_docs: int = 2) -> set[str]:
-    """문서 2편 이상에 나오는 영문 기술 용어. TTFB·ITN 같은 약어가 여기서 나온다."""
+    """문서 2편 이상에 나오는 영문 기술 용어. TTFB, ITN 같은 약어가 여기서 나온다."""
     seen_in: dict[str, set[str]] = {}
     for name, text in DOCS.items():
         for term in set(_TERM.findall(text)):
@@ -582,7 +582,7 @@ async def _complete(ref, argument, context):
 # ── 실시간 조회 (표준 라이브러리만 사용, 의존성 2개 유지) ──
 #
 # 정적 사실은 profile.json이지만, "요즘도 활동하나?"는 웹에서만 답할 수
-# 있다. GitHub·블로그는 이윤선 본인의 공개 데이터라 이 서버의 범위
+# 있다. GitHub, 블로그는 이윤선 본인의 공개 데이터라 이 서버의 범위
 # 안이다. 일반 웹 검색은 넣지 않는다. 클라이언트가 이미 갖고 있고,
 # 이 서버는 이윤선 데이터만 정확하게 내려주는 것이 역할이다.
 
@@ -719,7 +719,7 @@ class SkillEvidence(TypedDict):
     # profile.json 의 기술 스택에 올라 있는가 (본인이 공개적으로 내세우는 기술)
     in_stack: bool
     stack_category: NotRequired[str | None]
-    # 그 기술이 등장하는 프로젝트. 이름·기간·회사만 (상세는 portfolio_get_project)
+    # 그 기술이 등장하는 프로젝트. 이름, 기간, 회사만 (상세는 portfolio_get_project)
     projects: list[Project]
     documents: list[SearchHit]
     hint: NotRequired[str | None]
@@ -855,7 +855,7 @@ async def portfolio_list_projects(
 ) -> ProjectsOutput:
     """이윤선의 전체 프로젝트 목록(회사, 기간, 역할, 성과 요약)을 반환한다.
 
-    검증된 수치·성과만 수록되어 있다. 특정 프로젝트의 기술 세부사항이
+    검증된 수치, 성과만 수록되어 있다. 특정 프로젝트의 기술 세부사항이
     필요하면 portfolio_search로 이어서 검색한다.
     """
     _refresh_if_changed()
@@ -874,7 +874,7 @@ async def portfolio_list_projects(
 @mcp.tool(
     name="portfolio_get_publications",
     annotations={
-        "title": "논문·특허 조회",
+        "title": "논문, 특허 조회",
         "readOnlyHint": True,
         "destructiveHint": False,
         "idempotentHint": True,
@@ -903,7 +903,7 @@ async def portfolio_get_publications() -> PublicationsOutput:
     },
 )
 async def portfolio_get_profile() -> ProfileOutput:
-    """이윤선의 기본 프로필(소개, 경력 회사·기간·직급, 학력, 기술 스택, 링크)을 반환한다.
+    """이윤선의 기본 프로필(소개, 경력 회사, 기간, 직급, 학력, 기술 스택, 링크)을 반환한다.
 
     대화 시작 시 전체 맥락을 잡는 용도로 먼저 호출하기에 적합하다.
     """
@@ -1010,9 +1010,9 @@ async def portfolio_get_company_info(
         description="회사명으로 필터링 (예: '인피닉', '에이아이세스'). 빈 값이면 전체 반환",
         max_length=50)] = "",
 ) -> CompanyOutput:
-    """이윤선이 다닌 회사의 재직 정보(기간·직급)와 검증된 공식 홈페이지를 반환한다.
+    """이윤선이 다닌 회사의 재직 정보(기간, 직급)와 검증된 공식 홈페이지를 반환한다.
 
-    회사의 최신 사업 현황·채용 정보는 이 서버의 데이터 범위 밖이다.
+    회사의 최신 사업 현황, 채용 정보는 이 서버의 데이터 범위 밖이다.
     반환된 homepage URL을 웹에서 직접 열람하거나 검색하라. homepage가
     없는 회사는 공식 사이트를 확인하지 못한 곳이다(추측해서 채우지 않았다).
     """
@@ -1035,7 +1035,7 @@ async def portfolio_get_company_info(
 # "A와 B 중 먼저 시작한 쪽", "가장 오래 근무한 회사", "총 경력" 같은 질문은
 # 모델이 날짜 산술을 직접 하다 틀리는 자리다(rag-agent 평가에서 비교 유형이
 # 61~67%로 가장 낮았고, 실패 사례 상당수가 개월 수 계산 오류였다).
-# 문자열을 그대로 넘기지 않고 서버가 정렬·개월 수까지 계산해서 준다.
+# 문자열을 그대로 넘기지 않고 서버가 정렬, 개월 수까지 계산해서 준다.
 
 _PERIOD_SEP = re.compile(r"\s*~\s*")
 _YM = re.compile(r"(\d{4})(?:[.\-/](\d{1,2}))?")
@@ -1068,7 +1068,7 @@ def _now_ym() -> tuple[int, int]:
 
 def _timeline_entry(kind: str, label: str, period: str,
                     company: str | None = None, role: str | None = None):
-    """'2024.08 ~ 2025.04'·'2021'·'2025.04 ~ 현재' 를 공통 형태로 바꾼다."""
+    """'2024.08 ~ 2025.04', '2021', '2025.04 ~ 현재' 를 공통 형태로 바꾼다."""
     parts = _PERIOD_SEP.split(period.strip())
     start = _parse_ym(parts[0])
     if start is None:
@@ -1099,7 +1099,7 @@ def _timeline_entry(kind: str, label: str, period: str,
 @mcp.tool(
     name="portfolio_get_timeline",
     annotations={
-        "title": "경력·프로젝트 타임라인 조회",
+        "title": "경력, 프로젝트 타임라인 조회",
         "readOnlyHint": True,
         "destructiveHint": False,
         "idempotentHint": True,
@@ -1111,14 +1111,14 @@ async def portfolio_get_timeline(
         description="career | project | publication | patent | education | all",
         max_length=20)] = "all",
 ) -> TimelineOutput:
-    """경력·프로젝트·논문·특허·학력을 시작 시점 순으로 정렬해 개월 수와 함께 반환한다.
+    """경력, 프로젝트, 논문, 특허, 학력을 시작 시점 순으로 정렬해 개월 수와 함께 반환한다.
 
     "A와 B 중 먼저 시작한 것", "가장 오래 근무한 회사", "총 경력"처럼
     날짜를 비교하거나 기간을 더하는 질문에는 이 도구를 쓴다. 문자열 기간을
     직접 계산하지 말 것 — start/end/months 가 이미 계산된 값이다.
     months 는 종료월 직전까지 센 값이다(이력서 표기와 같은 셈법).
-    ongoing 이 true 면 end 는 오늘(as_of) 기준이다. 단일 시점 항목(대회·
-    논문·특허·학위)은 months 가 0 이다.
+    ongoing 이 true 면 end 는 오늘(as_of) 기준이다. 단일 시점 항목(대회, 
+    논문, 특허, 학위)은 months 가 0 이다.
     """
     _refresh_if_changed()
     want = kind.strip().lower() or "all"
@@ -1147,14 +1147,14 @@ async def portfolio_get_timeline(
                 entries.append(e)
     if want in ("all", "education"):
         for ed in PROFILE["education"]:
-            e = _timeline_entry("education", f"{ed['degree']} · {ed['school']}",
+            e = _timeline_entry("education", f"{ed['degree']} - {ed['school']}",
                                 ed.get("year", ""))
             if e:
                 entries.append(e)
     if not entries:
         return {"as_of": "%04d.%02d" % _now_ym(), "entries": [],
-                "hint": "kind 는 career · project · publication · patent · "
-                        "education · all 중 하나입니다."}
+                "hint": "kind 는 career, project, publication, patent, "
+                        "education, all 중 하나입니다."}
     entries.sort(key=lambda e: (e["start"], e["label"]))
     out: TimelineOutput = {"as_of": "%04d.%02d" % _now_ym(), "entries": entries,
                            "source": _provenance()}
@@ -1187,7 +1187,7 @@ async def portfolio_get_project(
     """프로젝트 하나의 확정 정보와 그 프로젝트를 다루는 문서 조각을 함께 반환한다.
 
     목록(portfolio_list_projects)은 요약만 주고 세부는 검색으로 따로 찾아야
-    했다. 이 도구는 둘을 한 번에 준다 — 확정 사실(기간·역할·요약, 계산된
+    했다. 이 도구는 둘을 한 번에 준다 — 확정 사실(기간, 역할, 요약, 계산된
     개월 수)과 근거 문서 조각(어느 문서 어느 절인지 포함).
 
     이름은 부분 일치면 된다. 여러 개가 걸리면 후보를 hint 로 돌려준다.
@@ -1266,7 +1266,7 @@ async def portfolio_check_skill(
 
     found 가 false 면 "경험이 없다"는 뜻이다. 없는 경험을 있다고 만들지
     말고 그대로 전하라. 문서에 단어만 나오는 경우(검토 후 채택 안 함 등)도
-    found 는 false 이고, 그 문서 조각은 documents 에 맥락으로만 붙는다. 스택에는 없지만 프로젝트·문서에는 나오는 경우도
+    found 는 false 이고, 그 문서 조각은 documents 에 맥락으로만 붙는다. 스택에는 없지만 프로젝트, 문서에는 나오는 경우도
     있다(in_stack=false, projects 비어 있지 않음) — 그때는 "스택으로
     내세우지는 않지만 해당 작업 기록은 있다"가 정확한 답이다.
     """
@@ -1312,14 +1312,14 @@ async def portfolio_check_skill(
         out["stack_category"] = category
     if not out["found"] and docs:
         out["hint"] = ("기술 스택과 프로젝트 기록에는 없고 문서에 언급만 있습니다"
-                       "(검토·비교·외부 라이브러리 언급일 수 있음). 다룬 경험으로 "
+                       "(검토, 비교, 외부 라이브러리 언급일 수 있음). 다룬 경험으로 "
                        "지어내지 말고, 필요하면 documents 의 맥락을 그대로 전하세요.")
     elif not out["found"]:
         cats = {c: v for c, v in PROFILE["skills"].items()}
         out["hint"] = ("이 기술을 다룬 기록이 없습니다. 없는 경험을 지어내지 "
                        f"말고 그대로 전하세요. 보유 기술: {cats}")
     elif not in_stack:
-        out["hint"] = ("기술 스택 목록에는 없지만 프로젝트·문서에 등장합니다. "
+        out["hint"] = ("기술 스택 목록에는 없지만 프로젝트, 문서에 등장합니다. "
                        "'스택으로 내세우지는 않으나 작업 기록은 있다'가 정확합니다.")
     return out
 

@@ -1,6 +1,6 @@
 """검색 품질 평가. README가 주장하는 수치를 이 스크립트로 재현한다.
 
-README에 청킹·토크나이저·임계값을 고친 근거로 실측 표를 실어 뒀는데,
+README에 청킹, 토크나이저, 임계값을 고친 근거로 실측 표를 실어 뒀는데,
 정작 그 표를 재현할 방법이 저장소에 없으면 수치는 그냥 주장이 된다.
 실제로 그렇게 방치한 사이 README의 청크 수가 현재 코드와 어긋났다.
 
@@ -110,8 +110,8 @@ async def main() -> int:
         known.append(f"{query!r} {n}건 — {why}")
 
     sizes = sorted(len(c["text"]) for c in server.CHUNKS)
-    print(f"청크 {len(sizes)}개 · 최대 {sizes[-1]}자 · 중앙값 {sizes[len(sizes) // 2]}자")
-    print(f"정답 포함률   top1 {top1}/{len(CASES)} · top4 {top4}/{len(CASES)}")
+    print(f"청크 {len(sizes)}개, 최대 {sizes[-1]}자, 중앙값 {sizes[len(sizes) // 2]}자")
+    print(f"정답 포함률   top1 {top1}/{len(CASES)} - top4 {top4}/{len(CASES)}")
     print(f"무의미 질의 거부 {rejected}/{len(JUNK)}")
     for m in misses:
         print(f"  - top1 미스: {m}")

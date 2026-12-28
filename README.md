@@ -19,8 +19,8 @@ MCP Client (Claude 등)
 portfolio_mcp ── BM25 검색 ─── data/docs/*.md      기술문서 5편
    ├─────────── 구조화 조회 ── data/profile.json   경력 사실
    ├─────────── 리소스 노출 ── portfolio://…       문서 전문 읽기
-   ├─────────── 프롬프트 2개 ─ 브리핑·딥다이브     도구 사용 안내 템플릿
-   └─────────── 실시간 조회 ── GitHub API·RSS      오늘 자 활동 데이터
+   ├─────────── 프롬프트 2개 ─ 브리핑, 딥다이브     도구 사용 안내 템플릿
+   └─────────── 실시간 조회 ── GitHub API, RSS      오늘 자 활동 데이터
 ```
 
 | 도구 | 하는 일 |
@@ -239,8 +239,8 @@ BM25 점수는 질의 토큰 수에 비례해 커지기 때문.
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 
-python test_client.py   # 도구·리소스·프롬프트 실호출 스모크 테스트
-python eval_search.py   # 검색 품질 평가 (정답 포함률·무의미 질의 거부율)
+python test_client.py   # 도구, 리소스, 프롬프트 실호출 스모크 테스트
+python eval_search.py   # 검색 품질 평가 (정답 포함률, 무의미 질의 거부율)
 python evals/run_eval.py  # 도구 조합 평가 (20문항이 도구만으로 답에 닿는지)
 ```
 
