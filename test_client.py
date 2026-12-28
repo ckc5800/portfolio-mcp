@@ -42,14 +42,14 @@ async def main() -> int:
                 print(f"[FAIL] 도구 수 7개 기대, {len(tools.tools)}개 등록됨")
                 failures += 1
 
-            # 리소스: 문서 5편 + profile.json = 6개
+            # 리소스: 문서 6편 + profile.json = 7개
             resources = await session.list_resources()
             uris = sorted(str(r.uri) for r in resources.resources)
             print(f"리소스 {len(uris)}개 등록:")
             for uri in uris:
                 print(f"  - {uri}")
-            if len(uris) != 6 or "portfolio://profile" not in uris:
-                print(f"[FAIL] 리소스 6개(profile 포함) 기대, {uris}")
+            if len(uris) != 7 or "portfolio://profile" not in uris:
+                print(f"[FAIL] 리소스 7개(profile 포함) 기대, {uris}")
                 failures += 1
 
             # 읽기까지 검증한다. 등록만 되고 내용이 빈 리소스면 의미가 없다
