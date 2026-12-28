@@ -125,7 +125,7 @@
     {
       "name": "Corrective-RAG + Multi-Agent 시스템",
       "company": "개인 프로젝트",
-      "period": "2026.07",
+      "period": "2026.07 ~ 2026.12",
       "role": "개인 구축",
       "summary": "LangGraph 기반 self-corrective RAG + Tool-Calling + Multi-Agent(Planner-Workers-Synthesizer) + MCP 클라이언트 레이어. FAISS+BM25 하이브리드(RRF). 평가셋을 10 → 51 → 140문항으로 늘려가며 검색/생성을 분리 측정 — 현재 140문항 89.3%(qwen3.5:9b, 같은 조건 2회가 문항 단위까지 동일 — 직전 기본 qwen2.5:7b 대비 +24문항). 코퍼스를 54 → 842청크(15.6배)로 늘린 뒤 튜닝값 전수 재검증, 채점기 결함을 두 차례 찾아 정정(6%p, 8%p). github.com/ckc5800/rag-agent"
     },
@@ -167,7 +167,7 @@
     {
       "name": "예지보전 Agent (pdm-agent)",
       "company": "개인 프로젝트",
-      "period": "2026.07",
+      "period": "2026.07 ~ 2026.09",
       "role": "개인 구축",
       "summary": "설비 센서 이상 탐지(z-score/EWMA/추세+RUL) + LLM 진단 리포트. NASA C-MAPSS 4개 셋에서 자명한 대조군과 비교 — 예고 20~100사이클을 유효 경보로 보는 4분류 기준 유효율 93.6~98.0%(오탐 0~0.9%, 대조군 0~1%), 공식 test 셋 RUL MAE 15.8~23.0사이클. 결론이 일곱 번 뒤집힌 과정을 대조군, 가정 검증과 함께 기록. 비용축 운전점 선택(경보 없음 대비 90% 절감)과 위험-커버리지 곡선(support 순 커버리지 40%에서 MAE 5.5~12.9)도 측정. github.com/ckc5800/pdm-agent"
     },
